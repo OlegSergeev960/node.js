@@ -3,8 +3,6 @@
     "request": "launch",
     "name": "Debug index.js",
     "program": "${workspaceFolder}/index.js",
-    "skipFiles": [
-        "<node_internals>/**"
-    ],
+    "skipFiles": ["<node_internals>/**"],
     "console": "integratedTerminal"
 }

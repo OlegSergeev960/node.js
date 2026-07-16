@@ -1,24 +1,14 @@
-import js from "@eslint/js";
-import globals from "globals";
-import { defineConfig } from "eslint/config";
-import prettier from 'eslint-plugin-prettier';
-import pluginPrettierRecommended from 'eslint-config-prettier';
+import js from '@eslint/js'
+import react from 'eslint-plugin-react'
+import prettierConfig from 'eslint-config-prettier' // Только отключение конфликтов
 
-export default defineConfig([
-  { 
-    files: ["**/*.{js,mjs,cjs}"], 
-    plugins: { js }, 
-    extends: ["js/recommended"] 
-  },
-  pluginPrettierRecommended,
-  {
-    rules: {
-      'prettier/prettier': ['error', { singleQuote: true, semi: false }]
-    }
-  },
-  {
-    languageOptions: { 
-      globals: globals.browser 
-    }
-  }
-]);
+export default [
+    js.configs.recommended,
+    ...react.configs.flat['jsx-runtime'],
+    {
+        rules: {
+            // Ваши кастомные правила
+        },
+    },
+    prettierConfig, // Должен быть последним в массиве
+]
